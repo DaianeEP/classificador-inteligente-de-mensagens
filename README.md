@@ -93,7 +93,7 @@ Resposta JSON
 
 - **Linguagem:** Python
 - **Framework Web:** Flask
-- **Cominicação HTTP:** Requests
+- **Comunicação HTTP:** Requests
 - **Modelos de IA:** Qwen 3.5 (LLM Institucional)
 - **Integração com IA:** OpenAI SDK
 - **Infraestrutura:** Docker
@@ -324,6 +324,8 @@ O teste valida a construção do prompt sem realizar chamadas reais ao LLM.
 
 A aplicação foi validada no ambiente Devel LLM utilizando o modelo institucional.
 
+Os testes foram executados por meio do Postman utilizando requisições HTTP para o endpoint /classificar.
+
 Exemplo validado:
 
 Entrada:
@@ -342,6 +344,15 @@ Saída:
   "mensagem": "Preciso solicitar meu histórico escolar"
 }
 ```
+
+
+## Observação sobre Credenciais
+
+O LLM institucional utilizado neste projeto não exige autenticação individual por chave de API para funcionamento no ambiente disponibilizado pela capacitação.
+
+Por esse motivo, os cenários de credencial ausente e credencial inválida não foram reproduzidos com uma credencial real, conforme permitido pelo enunciado.
+
+Entretanto, a aplicação implementa tratamento para configurações ausentes, configurações inválidas e falhas de comunicação com o serviço.
 
 
 ## Tratamento de Erros
