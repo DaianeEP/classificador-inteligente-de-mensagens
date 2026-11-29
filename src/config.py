@@ -9,3 +9,10 @@ LLM_MODEL = os.getenv(
     "LLM_MODEL",
     "qwen3.5:9b-q4_K_M"
 )
+
+LLM_TIMEOUT = float(
+    os.getenv(
+        "LLM_TIMEOUT",
+        "30"
+    )
+)

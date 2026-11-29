@@ -1,5 +1,12 @@
 from flask import Flask, jsonify, request
 from llm import classificar_mensagem
+import logging
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 app = Flask(__name__)
 
@@ -31,17 +38,43 @@ def classificar():
 
     try:
 
+        logging.info(
+            "Nova solicitação recebida."
+        )
+
         categoria = classificar_mensagem(texto)
+
+        logging.info(
+            "Classificação realizada com sucesso."
+        )
 
         return jsonify({
             "mensagem": texto,
             "categoria": categoria
         })
 
-    except Exception as erro:
+    except ValueError as erro:
+
+        logging.error(str(erro))
 
         return jsonify({
-            "erro": f"Falha ao acessar o LLM: {str(erro)}"
+            "erro": str(erro)
+        }), 400
+
+    except RuntimeError as erro:
+
+        logging.error(str(erro))
+
+        return jsonify({
+            "erro": str(erro)
+        }), 503
+
+    except Exception as erro:
+
+        logging.error(str(erro))
+
+        return jsonify({
+            "erro": "Erro interno inesperado."
         }), 500
 
 

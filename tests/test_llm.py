@@ -7,4 +7,9 @@ def test_montar_prompt():
     resultado = montar_prompt(texto)
 
     assert texto in resultado
-    assert "Categorias disponíveis" in resultado
+    assert "Pedagógico" in resultado
+    assert "Financeiro" in resultado
+    assert "Documentos" in resultado
+    assert "Matrícula" in resultado
+    assert "Justificativa de Ausência" in resultado
+    assert "Outros" in resultado
