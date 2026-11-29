@@ -1,5 +1,5 @@
 from flask import Flask, jsonify, request
-from llm import classificar_mensagem
+from src.llm import classificar_mensagem
 import logging
 
 
