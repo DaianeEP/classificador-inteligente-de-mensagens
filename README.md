@@ -453,7 +453,9 @@ Correção aplicada:
 
 ## Vídeo de Demonstração
 
-Link será adicionado após a gravação da apresentação final.
+O vídeo de demonstração da aplicação pode ser acessado no link abaixo: 
+
+https://www.youtube.com/watch?v=z842P9SBubE
 
 
 ## Autora
